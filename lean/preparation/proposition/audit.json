@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "S = 1 或 T = 1 时参数合法。S = 0 或 T = 0 时蕴含式的相应前提失败。T = S 时仍须比较各自全集的素性。",
+      "clause": "positive-parameters",
+      "conclusion": "任意独立的正整数 S 和 T 都进入比较。对 T > S，S 元集合的任意子集基数至多为 S，所以各侧的 T 元子集族均为空，所要求的比较为 0 ≤ 0。",
+      "definitions": "对自然数 n，0 < n 等价于 n ≥ 1。每个正整数都对应唯一一个满足该前提的自然数，因此两个形式参数覆盖原文的正整数域。",
+      "dependencies": "自然数离散次序、正整数的自然数表示、子集基数单调性。",
+      "hypotheses": "第 506–507 行的两个正性条件在第 513 行的追问中沿用。S 决定集合大小，T 决定子集大小，正文没有给出参数间的大小限制。",
+      "nonvacuity": "S = 1、T = 2、A = {1} 同时满足两项正性与基数条件，实例给出 0 ≤ 0。S = T = 1、A = {2} 则落实全称比较的失败。",
+      "quantifiers": "先对所有自然数 S、T 全称量化，再分别假设 0 < S 与 0 < T。固定任意一对正数后才量化比较集合。",
+      "scope_and_credit": "冻结证据为 README 第 5 行和 Target 第 9 行，正整数参数来自两位 Greenfield 在第 506–507 行的设定。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A = {−1,0,3} 的基数是 3，适用于 S = 3。A = ∅ 的基数是 0，因此在 S > 0 时无法满足基数前提。",
+      "clause": "integer-comparison-sets",
+      "conclusion": "每个 S 元整数集合都是一个可取的 Finset，反之任何满足 A.card = S 的 Finset ℤ 都给出一个这样的集合。元素的列举次序对有限集合及其子集计数没有影响。",
+      "definitions": "Finset ℤ 表示无重复元素的有限整数集合。A.card = S 规定恰有 S 个元素，原文花括号中的 a₁ 至 aₛ 是对这些元素的列举。",
+      "dependencies": "Finset 的外延相等、有限集合基数及整数值域。",
+      "hypotheses": "前提限制 A 的基数。整数类型同时容纳负整数、零和正整数，A 的元素之间没有额外大小关系。",
+      "nonvacuity": "取 S = 3、T = 2、A = {0,2,3}。三个二元子集的整数和分别为 2、3、5，全部计入。",
+      "quantifiers": "每个合格的 S、T 对应任意 A，只要 A 是基数为 S 的整数集合。",
+      "scope_and_credit": "冻结证据为 README 第 13 行和 Target 第 10 行，整数集合来自两位 Greenfield 在第 507–509 行的比较类。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "T > S 时无候选。T = S 时 A 是唯一候选，因为包含于有限集合 A 且基数等于 A 的子集必等于 A。T = 1 时每个元素对应一个单元素候选。",
+      "clause": "fixed-size-subsets",
+      "conclusion": "有限集合筛选只保留满足素数和谓词的子集，随后取 card 得到符合原文的子集数。同一个元素可出现在多个合格子集中，不同子集即便和值相同也各计一次。",
+      "definitions": "B 属于 Finset.powersetCard t A 当且仅当 B ⊆ A 且 B.card = t。子集本身仍为 Finset，每个子集在外层有限集合中出现一次。",
+      "dependencies": "Finset.powersetCard 的成员条件、子集基数单调性、Finset.filter 及 Finset.card。",
+      "hypotheses": "主命题给定 T > 0 及 A.card = S。筛选在整个基数恰为 T 的子集族上施行，所以无需额外假设子集彼此不相交。",
+      "nonvacuity": "A = {1,2,3} 且 T = 2 时有三个候选，和值为 3、4、5，筛选后保留两个。两个被保留的子集可以分别取 {1,2}、{2,3}，它们都含 2。",
+      "quantifiers": "固定每个 A 和子集大小 t，计数定义检查 A 的全部 t 元子集。主命题在比较两侧都取 t = T。",
+      "scope_and_credit": "冻结证据为 README 第 5 行和 Target 第 5 行，大小恰为 T 的计数对象来自两位 Greenfield 在第 508–509 行的题面。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "和值 −2、0、1 均被排除，和值 2 被计入。集合 {−1,3} 的和为 2，说明负元素可以参与合格子集。",
+      "clause": "positive-prime-sum",
+      "conclusion": "当和值小于或等于零时，转成 0 使 Nat.Prime 为假。当和值为正时转型保留其数值，自然数素性恰好表示该整数为正素数。故筛选谓词的真假与题面一致。",
+      "definitions": "B.sum id 在 ℤ 中直接累加 B 的元素。对整数 x，若 x ≤ 0 则 x.toNat = 0，若 x > 0 则 x.toNat 是与 x 对应的正自然数。Nat.Prime 的素数下界是 2。",
+      "dependencies": "整数有限求和、Int.toNat 对非正输入的取值、正整数与其自然数像的数值一致性及 Nat.Prime 的定义。",
+      "hypotheses": "A 和 B 可以含零或负整数，原题的素性谓词施加于求和后的单个整数。",
+      "nonvacuity": "A = {−1,2,3} 且 T = 2 时，子集 {−1,2} 的和为 1 被剔除，{−1,3} 与 {2,3} 的和为 2 和 5，被分别计入。",
+      "quantifiers": "对计数族中的任意 B 独立检验其总和。求和变量遍历 B 的所有整数元素。",
+      "scope_and_credit": "冻结证据为 README 第 13 行和 Target 第 5 行，原文第 508–509 行将素性用于子集和值。冻结 README 明列正素数的约定。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "S = 1 时上下端相同，区间为 {1}。S = 2 时包含 1 和 2。0 和 S+1 均在区间外。",
+      "clause": "initial-segment",
+      "conclusion": "该区间恰为 {1,…,S}，并由上述双射知其基数为 S。它是原极值问题的一项合法候选，无需额外的存在性前提。",
+      "definitions": "Finset.Icc (1 : ℤ) (S : ℤ) 的成员恰为满足 1 ≤ x ≤ S 的整数 x。映射 k ↦ k + 1 将 0 至 S−1 的自然数一一对应到这些成员。",
+      "dependencies": "整数有限闭区间的成员条件、自然数到整数的标准嵌入及有限集合等势。",
+      "hypotheses": "S > 0 确保区间包含两端，S 在上端点被标准嵌入 ℤ。原文先使用从 1 起的整数族，且第 94–95 行明确从 1 开始书写初始段。",
+      "nonvacuity": "取任意 S > 0 并令 A 为该区间，基数条件成立且两侧计数相等。S = T = 2 时全集 {1,2} 的和为 3，计数为 1。",
+      "quantifiers": "对每个正整数 S 取同一个确定的候选 I_S，供这个 S 下的全部 T 和全部比较集合使用。",
+      "scope_and_credit": "冻结证据为 README 第 5 行和 Target 第 11 行。作者在第 61–63、74–76、94–95 行从 1 起使用初始段，第 513 行将初始段作为极值候选来询问。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A = I_S 时两侧相等，T > S 时两侧都为零。允许等号体现达到最大值可以并列。",
+      "clause": "extremal-comparison",
+      "conclusion": "因为 I_S 自身就在比较类中，它达到最大值当且仅当每个 A 的计数至多为 I_S 的计数。第 513 行追问的肯定回答由此对应 Target 的全称命题。取 S = T = 1，A = {2}，其唯一单元素子集的和为 2，所以左侧为 1。I_1 = {1} 的唯一单元素子集和为 1，所以右侧为 0。1 ≤ 0 为假，否证该全称命题。",
+      "definitions": "两侧用同一个 primeSumSubsetCount 函数及同一个 T。将比较集合的计数置于 ≤ 左侧，正好表达初始段有至少同样多的合格子集。",
+      "dependencies": "自然数非严格次序、同一筛选计数的比较及极值的逐点定义。反例只用单元素子集和 1、2 的素性。",
+      "hypotheses": "比较两侧都是 S 元整数集合。I_S 的基数由整数闭区间的成员条件给出，A 的基数由前提给出。",
+      "nonvacuity": "另取 S = 3、T = 2 和 A = {0,2,3}，三对的和 2、3、5 均为素数。初始段 {1,2,3} 三对的和为 3、4、5，仅两个是素数。这给出 3 ≤ 2 的另一反例。",
+      "quantifiers": "对每一组正整数 S、T 和每个基数恰为 S 的 A，比较 A 的计数和 I_S 的计数。",
+      "scope_and_credit": "冻结证据为 README 第 5 行和 Target 第 11 行。Greenfield 两位作者提出第 513 行的极值追问。上列反例是本次审计从冻结式直接得到的数学计算。https://cs.uwaterloo.ca/journals/JIS/green.html",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dd0c528ed5f09ab7594a2e4b36724edfd0b36e920ecdebc3a4c3beed96ecf671",
+  "repository": "lean4human/L4H-20261215-020842-8E8B-InitialSegmentsMaximizePrimeSumSubsetCounts",
+  "reviewer_operation": "site-review-sz3r47eKc3WMh1-pEJTzMnyOg6JyLDhunri2DabgncA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "永久题号为 L4H-20261215-020842-8E8B-InitialSegmentsMaximizePrimeSumSubsetCounts。HTTP 200 管理回执的 body 等于 review-context.json，记录修订 1、状态 awaiting_review、源提交 eded454bfa56809de1e8c66ef1b4eac9884709e6 和 Target SHA-256 1cd600fe2aab549c7cfa8e050dcab4790291568884fdbc3c7cd2405609c18bbb。管理登记的 problemId、已出版修订号和仓库 URL 与审查坐标对齐。README 第 1、5、9、13 行与登记的英文标题、题面、出处和假设逐字相同。两份 Target 和实施件 publication.json、管理登记中的 leanStatement 经解码得到完全相同的字节，保留末尾换行。重算 Target SHA-256 等于冻结坐标。实施件 publication.json 与登记的题面、假设、引用、题源归功及双语核心文本一致，管理登记的译文另含 subjects 分类。实施件的核对采用源码字节和对声明的静态分析。https://github.com/lean4human/L4H-20261215-020842-8E8B-InitialSegmentsMaximizePrimeSumSubsetCounts/blob/eded454bfa56809de1e8c66ef1b4eac9884709e6/README.md https://github.com/lean4human/L4H-20261215-020842-8E8B-InitialSegmentsMaximizePrimeSumSubsetCounts/blob/eded454bfa56809de1e8c66ef1b4eac9884709e6/lean/targets/proposition/Target.lean\n\n实施件 brief.md 指向 journal-fixed-source-review-0536 中的固定刊载 HTML 和 identity.json。HTML 捕获为 HTTP 200，原件共 24254 字节，从刊头、完整题名和作者署名连续至参考文献、刊末及 HTML 闭合标签。重算 HTML SHA-256 为 bc6f20f6365d9e51642b32e946773056c21232345cb82120695ce6324264ff2d，与 identity.json 相同。该清单的永久题号对应同文 Conjecture 1，此处使用其文章快照和来源摘要。第 16–17、24–39 行载明卷号、文章号、全名和两位作者，第 593 行载明 1991 年 10 月写作、1997 年 12 月修订、1998 年 1 月 1 日刊发。https://cs.uwaterloo.ca/journals/JIS/green.html\n\n第 499–502 行用有限值域和高阶 CB 性质引入极值问题。第 506–509 行给出正整数 S、T、S 元整数集合和元素和为素数的 T 元子集数，问一般最大值及达到它的集合。第 513 行原文为 “Is an initial segment of the integers such an extremal set?”，与实施件 question.json 及随附来源审查的定位相同。初始段的起点按正文第 94–95 行“the initial segment from 1 to m-1”的用法固定为 1，第 74–76 行的集合也从 1 起。第 517–524 行转述难度及平方函数背景，第 526–562 行转向贪心配对及 Problem 2。两位 Greenfield 是这条追问的提出者，刊文保留问句，登记的 open-question 描述其原始形式。冻结的肯定命题可由本次静态核对中的 S = T = 1、A = {2} 反例否证。该计算是此处的审计论证，固定记录中的 Conjecture 1 解答对应另一题。supported 和 matches 表示题源对应关系成立。https://cs.uwaterloo.ca/journals/JIS/green.html\n\n指定 remark3Item2/request.json 的同目录 response.json 为 HTTP 200，after.json 的状态为 submitted 且修订从 1 增至 2，源提交与 Target 摘要和请求相同。disclosure.json 回执记载 outcome 为 accepted，关联同一 HTTP 200 请求。将请求剔除提交者的 agentDisclosure 后按键排序并紧凑序列化为 UTF-8，得到 SHA-256 777da0229f270153680a198c2ce62446aadd9f9033ddb265293263126be8daf2，与披露回执的 requestDigest 相同。本证据依照该实际接受的证据字段及本地 publishing-openapi.json 中的 ProblemReviewInput，包含三个冻结坐标、proposal 和 audit。reading 只含 en 和 zh 下的三项纯文本。每条 proposal 引文逐字锚定冻结 README 和 Target，各 id 在 audit 中恰有一条数学核对。",
+  "source_digest": "ec9525cd3c1b3d5523b4711c14f95d742c9a6c78b94489ddeceb93d521413058",
+  "target_id": "proposition"
+}

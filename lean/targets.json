@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-020842-8E8B-InitialSegmentsMaximizePrimeSumSubsetCounts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "1cd600fe2aab549c7cfa8e050dcab4790291568884fdbc3c7cd2405609c18bbb",
+      "source": {
+        "revision": "eded454bfa56809de1e8c66ef1b4eac9884709e6",
+        "path": "README.md",
+        "sha256": "ec9525cd3c1b3d5523b4711c14f95d742c9a6c78b94489ddeceb93d521413058",
+        "authors": [
+          "Lawrence E. Greenfield",
+          "Stephen J. Greenfield"
+        ],
+        "locator": "Journal of Integer Sequences, volume 1 (1998), Article 98.1.2, follow-up immediately after Problem 1, published HTML line 513.",
+        "prior_credit": "Lawrence E. Greenfield and Stephen J. Greenfield posed this follow-up in the 1998 edition. The article leaves it unanswered."
+      },
+      "reading": {
+        "en": {
+          "statement": "For every pair of positive integers $S$ and $T$, does the initial segment $\\{1,\\ldots,S\\}$ contain at least as many $T$-element subsets whose elements sum to a prime as any $S$-element set of integers?",
+          "title": "Do initial segments maximize the number of prime-sum subsets?",
+          "value": "This formulation makes the proposed extremizer precise by comparing the initial segment with every integer set of the same size using the prime-sum subset count."
+        },
+        "zh": {
+          "statement": "对任意正整数 $S$ 和 $T$，在由 $S$ 个整数组成的集合中，初始段 $\\{1,\\ldots,S\\}$ 能否使元素之和为素数的 $T$ 元子集数达到最大？",
+          "title": "整数初始段能否使素数和子集数达到最大？",
+          "value": "将初始段与所有同样大小的整数集合逐一比较，明确检验它能否使素数和子集数达到最大。"
+        }
+      }
+    }
+  }
 }

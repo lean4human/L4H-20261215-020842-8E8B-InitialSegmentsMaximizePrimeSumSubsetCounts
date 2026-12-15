@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "1cd600fe2aab549c7cfa8e050dcab4790291568884fdbc3c7cd2405609c18bbb",
-      "source": {
-        "revision": "eded454bfa56809de1e8c66ef1b4eac9884709e6",
-        "path": "README.md",
-        "sha256": "ec9525cd3c1b3d5523b4711c14f95d742c9a6c78b94489ddeceb93d521413058",
-        "authors": [
-          "Lawrence E. Greenfield",
-          "Stephen J. Greenfield"
-        ],
-        "locator": "Journal of Integer Sequences, volume 1 (1998), Article 98.1.2, follow-up immediately after Problem 1, published HTML line 513.",
-        "prior_credit": "Lawrence E. Greenfield and Stephen J. Greenfield posed this follow-up in the 1998 edition. The article leaves it unanswered."
-      },
       "reading": {
         "en": {
           "statement": "For every pair of positive integers $S$ and $T$, does the initial segment $\\{1,\\ldots,S\\}$ contain at least as many $T$-element subsets whose elements sum to a prime as any $S$-element set of integers?",
@@ -36,7 +23,44 @@
           "title": "整数初始段能否使素数和子集数达到最大？",
           "value": "将初始段与所有同样大小的整数集合逐一比较，明确检验它能否使素数和子集数达到最大。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "S = 1 和 T = 1 都属于题域。S 或 T 为零时相应正性前提失败。T > S 时两个子集族为空，T = S 时每一侧都只有全集可能通过筛选。和值小于或等于零时转成零，和值为一时仍为一，两者均不通过素性筛选。",
+        "correspondence": {
+          "conclusion": "对每一组 S、T、A，初始段中合格子集的个数至少等于 A 中合格子集的个数。非严格比较允许多个集合同为最大值。冻结命题断言该全称比较，取 S = T = 1 和 A = {2} 得到反例。",
+          "correspondence": "Target 第 4–5 行用 Finset.powersetCard、整数求和、Nat.Prime 和过滤后的基数给出计数。第 9–11 行依次引入两项正性、任意有限整数集合的基数条件，以及对整数闭区间 Finset.Icc 1 S 的逐一比较。",
+          "definitions": "对整数集合 A，逐一取 A 中恰含 T 个不同元素的子集 B，在整数中求和。若和值是正素数，就计入一次。初始段取从 1 到 S 的整数闭区间。原文第 61–63、74–76 行以从 1 开始的整数为背景，第 94–95 行明说初始段从 1 开始。https://cs.uwaterloo.ca/journals/JIS/green.html",
+          "hypotheses": "S 和 T 独立取遍正整数。对每一对参数，比较集合 A 取遍恰有 S 个元素的整数集合。元素可取正、零或负值。题面允许 T 大于 S，此时两个计数都为零。",
+          "reviewer": "site-review-sz3r47eKc3WMh1-pEJTzMnyOg6JyLDhunri2DabgncA",
+          "scope": "本件评审永久题号 L4H-20261215-020842-8E8B-InitialSegmentsMaximizePrimeSumSubsetCounts 修订 1 的追问。相邻的编号 Problem 1 还要求求出一般最大值及极值集合，正文随后提出有限前缀的算法问和编号 Problem 2。归功核对覆盖刊载署名、固定来源审查、出版实施件及管理登记。https://cs.uwaterloo.ca/journals/JIS/green.html",
+          "source_statement": "Lawrence E. Greenfield 和 Stephen J. Greenfield 在 Journal of Integer Sequences 第 1 卷（1998 年）文章 98.1.2 的 Problem 1 后紧接着问 “Is an initial segment of the integers such an extremal set?” 固定刊载 HTML 第 506–509 行给出该问沿用的正整数 S、T、S 元整数集合及素数和子集计数，第 513 行是追问。https://cs.uwaterloo.ca/journals/JIS/green.html"
+        },
+        "dependencies": "Target 仅导入 Mathlib，使用 Finset 的去重集合语义、powersetCard、filter、sum、card 和整数 Icc，以及 Int.toNat 和 Nat.Prime。数学核对使用等势、有限子集计数和正素数的标准定义。",
+        "domains": "S、T 以带正性条件的自然数表示，A、B 为整数有限集合。子集大小和计数在自然数中，元素与和值在整数中，Nat.Prime 检验整数和值转成自然数后的素性。",
+        "evidence": {
+          "audit_sha256": "b1d7292975a41873bde05e240d3f551574f4ecfd16e435a0de8b8121a5ca898f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dd0c528ed5f09ab7594a2e4b36724edfd0b36e920ecdebc3a4c3beed96ecf671"
+        },
+        "nonvacuity": "每个正整数 S 都可取 A = {1,…,S}，此时两侧相等。取 S = T = 1、A = {2} 时全部前提成立，左侧为 1，右侧为 0。取 S = T = 2、A = {1,2} 时两个计数都为 1。",
+        "preparer": "site-publication-eded454bfa56809de1e8c66ef1b4eac9884709e6",
+        "reviewer": "site-review-sz3r47eKc3WMh1-pEJTzMnyOg6JyLDhunri2DabgncA",
+        "source_sha256": "ec9525cd3c1b3d5523b4711c14f95d742c9a6c78b94489ddeceb93d521413058",
+        "target_digest": "1cd600fe2aab549c7cfa8e050dcab4790291568884fdbc3c7cd2405609c18bbb"
+      },
+      "source": {
+        "authors": [
+          "Lawrence E. Greenfield",
+          "Stephen J. Greenfield"
+        ],
+        "locator": "Journal of Integer Sequences, volume 1 (1998), Article 98.1.2, follow-up immediately after Problem 1, published HTML line 513.",
+        "path": "README.md",
+        "prior_credit": "Lawrence E. Greenfield and Stephen J. Greenfield posed this follow-up in the 1998 edition. The article leaves it unanswered.",
+        "revision": "eded454bfa56809de1e8c66ef1b4eac9884709e6",
+        "sha256": "ec9525cd3c1b3d5523b4711c14f95d742c9a6c78b94489ddeceb93d521413058"
+      },
+      "state": "ready",
+      "target_digest": "1cd600fe2aab549c7cfa8e050dcab4790291568884fdbc3c7cd2405609c18bbb"
     }
   }
 }
